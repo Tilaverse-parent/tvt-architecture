@@ -1,0 +1,11 @@
+.wrap { margin-bottom: 3.5rem; }
+.centered { text-align: center; }
+.centered .section-label { justify-content: center; }
+.centered .section-desc { margin: 0 auto; }
+.titleIcon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.55rem;
+  margin-bottom: 3px;
+  filter: drop-shadow(0 2px 6px rgba(212,168,67,0.4));
+}

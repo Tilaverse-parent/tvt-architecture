@@ -1,0 +1,155 @@
+.bar {
+  display: flex;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  gap: 2px;
+}
+
+.barSeg {
+  height: 100%;
+  transition: flex 0.8s ease;
+  border-radius: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.slice {
+  padding: 1.8rem 1.4rem;
+  border-right: 1px solid var(--gold-border);
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition);
+}
+
+.slice:last-child { border-right: none; }
+.slice:hover { background: rgba(255,255,255,0.02); }
+
+.sliceAccent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.slicePct {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.sliceName {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
+}
+
+.sliceDesc {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Mechanics */
+.mechanics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.mechCard {
+  background: var(--bg3);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 1.7rem;
+  transition: border-color var(--transition), transform 0.25s ease;
+}
+
+.mechCard:hover { border-color: var(--gold-border-light); transform: translateY(-3px); }
+
+.mechIcon { font-size: 1.5rem; margin-bottom: 0.85rem; }
+
+.mechTitle {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.mechVal {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 0.65rem;
+}
+
+.mechDesc {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* Formula box */
+.formulaBox {
+  background: var(--bg3);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 2.5rem;
+}
+
+.formulaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.formulas { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.formula {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  flex-wrap: wrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.fv { color: var(--gold-light); font-weight: 700; }
+.fo { color: var(--text-muted); }
+.fp { color: var(--teal); }
+.fc { color: var(--text-muted); font-size: 0.72rem; opacity: 0.7; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr 1fr 1fr; }
+  .slice:nth-child(3) { border-right: none; }
+  .slice:nth-child(4), .slice:nth-child(5) { border-top: 1px solid var(--gold-border); }
+  .mechanics { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .slice:nth-child(2n) { border-right: none; }
+  .slice { border-top: 1px solid var(--gold-border); }
+  .mechanics { grid-template-columns: 1fr; }
+  .formula { font-size: 0.72rem; flex-wrap: wrap; }
+}

@@ -1,0 +1,234 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 1.7rem 1.4rem;
+  transition: border-color var(--transition), transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.card:hover { border-color: var(--gold-border-light); transform: translateY(-3px); }
+
+.icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+}
+
+.mkt {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--teal);
+  background: rgba(61,217,192,0.08);
+  border: 1px solid rgba(61,217,192,0.15);
+  border-radius: 3px;
+  padding: 0.1rem 0.45rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin-bottom: 0.25rem;
+  line-height: 1;
+}
+
+.take {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.85rem;
+}
+
+.desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-top: auto;
+}
+
+/* Total row */
+.totalRow {
+  background: rgba(212,168,67,0.07);
+  border: 1px solid var(--gold-border-light);
+  border-radius: var(--radius);
+  padding: 1.8rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.totalLabel { flex: 1; }
+
+.totalTag {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.totalNote {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.totalNums {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.totalNum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.totalVal {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.totalSub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+.totalDiv {
+  width: 1px;
+  height: 50px;
+  background: var(--gold-border);
+}
+
+/* Valuation path */
+.valHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.valTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.valSub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.valGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.valStep {
+  padding: 2rem 1.4rem;
+  border-right: 1px solid var(--gold-border);
+  transition: background var(--transition);
+  position: relative;
+}
+
+.valStep:last-child { border-right: none; }
+.valStep:hover { background: rgba(212,168,67,0.03); }
+
+.valArrow {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  font-size: 1.1rem;
+  color: var(--gold-border-light);
+}
+
+.arrowLine::after { content: '→'; }
+
+.valStep:last-child .valArrow { display: none; }
+
+.valYear {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  margin-bottom: 0.5rem;
+}
+
+.valAmount {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.valDriver {
+  font-size: 0.73rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .valGrid { grid-template-columns: 1fr 1fr; }
+  .valStep { border-bottom: 1px solid var(--gold-border); }
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .totalRow { flex-direction: column; align-items: flex-start; }
+  .totalNums { width: 100%; justify-content: space-between; }
+  .totalNum { align-items: flex-start; }
+  .valGrid { grid-template-columns: 1fr; }
+}

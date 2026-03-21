@@ -1,0 +1,186 @@
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  padding-top: 3rem;
+}
+
+.roadmapLine {
+  position: absolute;
+  top: 21px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold-deep), var(--gold), var(--gold-deep));
+  pointer-events: none;
+}
+
+.phase { position: relative; }
+
+.phaseDot {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin: 0 auto 1.5rem;
+  background: var(--bg);
+  border: 2px solid var(--gold-dim);
+  color: var(--gold-dim);
+  position: relative;
+  z-index: 1;
+  transition: all var(--transition-slow);
+}
+
+.phaseDotActive {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 6px rgba(212,168,67,0.15), 0 0 24px rgba(212,168,67,0.5);
+  font-size: 1rem;
+}
+
+.phaseCard {
+  background: var(--bg3);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: border-color var(--transition), transform 0.25s;
+}
+
+.phaseCard:hover { border-color: var(--gold-border-light); transform: translateY(-3px); }
+
+.phaseActive .phaseCard {
+  border-color: var(--gold-dim);
+  background: rgba(212,168,67,0.04);
+}
+
+.phaseYear {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  margin-bottom: 0.35rem;
+}
+
+.phaseTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.phaseLive {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  background: rgba(76,201,126,0.15);
+  color: var(--green);
+  border: 1px solid rgba(76,201,126,0.25);
+  border-radius: 3px;
+  padding: 0.15rem 0.55rem;
+  letter-spacing: 0.12em;
+  display: inline-block;
+  margin-bottom: 0.85rem;
+}
+
+.phaseItems { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+.phaseItem {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  padding: 0.28rem 0;
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.phaseItem:last-child { border-bottom: none; }
+
+.itemDot {
+  position: absolute;
+  left: 0;
+  top: 0.52rem;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.itemDotActive { background: var(--gold); }
+
+/* Compliance */
+.compGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.compCard {
+  background: var(--bg3);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  transition: border-color var(--transition), transform 0.25s;
+}
+
+.compCard:hover { border-color: var(--gold-border-light); transform: translateY(-3px); }
+
+.compFlag { font-size: 1.8rem; margin-bottom: 0.6rem; }
+
+.compRegion {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.compFramework {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.85rem;
+}
+
+.compDesc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.65; }
+
+.compNote {
+  background: rgba(212,168,67,0.05);
+  border: 1px solid var(--gold-border-light);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.compNoteIcon { font-size: 1.6rem; flex-shrink: 0; margin-top: 0.2rem; }
+
+.compNoteTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.compNoteDesc { font-size: 0.83rem; color: var(--text-dim); line-height: 1.75; }
+
+@media (max-width: 900px) {
+  .roadmap { grid-template-columns: 1fr 1fr; padding-top: 1rem; }
+  .roadmapLine { display: none; }
+  .phaseDot { margin: 0 0 1rem; }
+  .compGrid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .roadmap { grid-template-columns: 1fr; }
+  .compGrid { grid-template-columns: 1fr; }
+  .compNote { flex-direction: column; gap: 1rem; }
+}
