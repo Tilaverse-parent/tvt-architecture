@@ -1,9 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true,
-  poweredByHeader: false,
-  compress: true,
+  // Allow Arena's proxied preview host to load Next.js development assets.
+  allowedDevOrigins: ['*.e2b.app'],
 }
 
 export default nextConfig

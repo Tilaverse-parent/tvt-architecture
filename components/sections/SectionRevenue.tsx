@@ -1,79 +1,44 @@
-'use client'
-
-import { useInView } from '@/lib/useInView'
-import { REVENUE_STREAMS, VAL_STEPS } from '@/lib/data'
+import { REVENUE_STREAMS } from '@/lib/data'
 import SectionHeader from './SectionHeader'
 import styles from './SectionRevenue.module.css'
 
 export default function SectionRevenue() {
-  const { ref, inView } = useInView()
-
-  const totalARR = '$1.68B+'
-  const totalVal = '$10B+'
-
   return (
-    <section className="section section-alt" id="revenue">
+    <section className="section section-alt" id="revenue" aria-labelledby="revenue-heading">
       <div className="container">
         <SectionHeader
-          label="Section 06"
-          title={<>Revenue <span className="accent">Architecture</span></>}
-          desc="Eight distinct, independently scalable revenue streams — designed so that growth in any one vertical accelerates all others through the shared data flywheel. This is how a $10B valuation becomes structurally durable across market cycles."
+          id="revenue"
+          label="06 / ECONOMIC MODEL"
+          title={<>Value capture should follow <span className="accent">verified utility.</span></>}
+          desc="The source documents suggest several possible mechanisms, but do not contain the operating data needed for an ARR or valuation forecast. These are hypotheses to test—not revenue guidance."
         />
 
-        <div ref={ref} className={`${inView ? 'visible' : ''} fade-up`}>
-          {/* Revenue cards */}
-          <div className={styles.grid}>
-            {REVENUE_STREAMS.map((s, i) => (
-              <div key={i} className={styles.card}>
-                <span className={styles.icon}>{s.icon}</span>
-                <div className={styles.meta}>
-                  <span className={styles.num}>{s.num}</span>
-                  <span className={styles.mkt}>{s.market}</span>
-                </div>
-                <h3 className={styles.title}>{s.title}</h3>
-                <div className={styles.amount}>{s.amount}</div>
-                <div className={styles.take}>Take rate: {s.take}</div>
-                <p className={styles.desc}>{s.desc}</p>
+        <div className={styles.grid}>
+          {REVENUE_STREAMS.map(stream => (
+            <article className={styles.card} key={stream.num}>
+              <div className={styles.cardTop}>
+                <span className={styles.num}>{stream.num}</span>
+                <span className={styles.hypothesis}>HYPOTHESIS</span>
               </div>
-            ))}
-          </div>
+              <h3>{stream.title}</h3>
+              <p>{stream.desc}</p>
+              <div className={styles.note}>
+                <span className={styles.noteDot} />
+                {stream.note}
+              </div>
+            </article>
+          ))}
+        </div>
 
-          {/* Total row */}
-          <div className={styles.totalRow}>
-            <div className={styles.totalLabel}>
-              <span className={styles.totalTag}>Estimated Year-5 ARR (Conservative)</span>
-              <span className={styles.totalNote}>All 8 streams combined at full deployment</span>
-            </div>
-            <div className={styles.totalNums}>
-              <div className={styles.totalNum}>
-                <span className={styles.totalVal}>{totalARR}</span>
-                <span className={styles.totalSub}>Annual Recurring Revenue</span>
-              </div>
-              <div className={styles.totalDiv} />
-              <div className={styles.totalNum}>
-                <span className={styles.totalVal} style={{ color: 'var(--gold-light)' }}>{totalVal}</span>
-                <span className={styles.totalSub}>Platform Valuation (70× ARR)</span>
-              </div>
-            </div>
+        <div className={styles.modelCheck}>
+          <div className={styles.modelCheckIcon} aria-hidden="true">↗</div>
+          <div>
+            <p className={styles.modelCheckTitle}>Recommended next proof point: one paid pilot</p>
+            <p className={styles.modelCheckText}>
+              Name the payer and use case; measure willingness to pay, repeat use, verification time, disputes, acquisition cost, validation cost and jurisdictional costs before forecasting revenue.
+            </p>
           </div>
-
-          {/* Valuation path */}
-          <div className={styles.valHeader}>
-            <div className={styles.valTitle}>Valuation Path to $10B</div>
-            <div className={styles.valSub}>Milestone-driven — not speculation-driven</div>
-          </div>
-          <div className={styles.valGrid}>
-            {VAL_STEPS.map((v, i) => (
-              <div key={i} className={styles.valStep}>
-                <div className={styles.valArrow}>
-                  {i < VAL_STEPS.length - 1 && <span className={styles.arrowLine} />}
-                </div>
-                <div className={styles.valYear}>{v.year}</div>
-                <div className={styles.valAmount}>{v.amount}</div>
-                <p className={styles.valDriver}>{v.driver}</p>
-              </div>
-            ))}
-          </div>
+          <a href="#sources">See source limitations <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
