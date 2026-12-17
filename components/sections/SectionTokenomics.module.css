@@ -1,155 +1,386 @@
-.bar {
-  display: flex;
-  height: 16px;
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 1rem;
-  gap: 2px;
-}
-
-.barSeg {
-  height: 100%;
-  transition: flex 0.8s ease;
-  border-radius: 4px;
-}
-
-.grid {
+.facts {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0;
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-bottom: 2.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 2.7rem;
 }
 
-.slice {
-  padding: 1.8rem 1.4rem;
-  border-right: 1px solid var(--gold-border);
-  position: relative;
-  overflow: hidden;
-  transition: background var(--transition);
+.fact {
+  display: flex;
+  min-height: 144px;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(150deg, rgba(228, 182, 93, 0.06), rgba(255, 255, 255, 0.01)), var(--surface);
+  padding: 1.35rem 1.45rem;
 }
 
-.slice:last-child { border-right: none; }
-.slice:hover { background: rgba(255,255,255,0.02); }
-
-.sliceAccent {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-}
-
-.slicePct {
+.factValue {
+  color: var(--gold-light);
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-
-.sliceName {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: clamp(1.55rem, 2.8vw, 2.5rem);
   font-weight: 700;
-  margin-bottom: 0.55rem;
-  line-height: 1.3;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
 }
 
-.sliceDesc {
-  font-size: 0.68rem;
+.factUnit {
+  margin-top: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.factSource {
+  margin-top: 0.42rem;
   color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1.45;
+}
+
+.allocationHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.allocationHeading h3 {
+  margin: 0.85rem 0 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  font-weight: 680;
+}
+
+.allocationHeading > p {
+  max-width: 400px;
+  margin: 0 0 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
   line-height: 1.55;
 }
 
-/* Mechanics */
-.mechanics {
+.drafts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
-.mechCard {
-  background: var(--bg3);
-  border: 1px solid var(--gold-border);
+.draft {
+  min-width: 0;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.7rem;
-  transition: border-color var(--transition), transform 0.25s ease;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008)), var(--surface);
+  padding: 1.35rem;
 }
 
-.mechCard:hover { border-color: var(--gold-border-light); transform: translateY(-3px); }
-
-.mechIcon { font-size: 1.5rem; margin-bottom: 0.85rem; }
-
-.mechTitle {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--text-muted);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 0.4rem;
-}
-
-.mechVal {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--gold-light);
-  margin-bottom: 0.65rem;
-}
-
-.mechDesc {
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  line-height: 1.6;
-}
-
-/* Formula box */
-.formulaBox {
-  background: var(--bg3);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-lg);
-  padding: 2.2rem 2.5rem;
-}
-
-.formulaLabel {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--text-muted);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.formulas { display: flex; flex-direction: column; gap: 0.9rem; }
-
-.formula {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.6;
-  flex-wrap: wrap;
+.draftHeader {
   display: flex;
   align-items: baseline;
-  gap: 0;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.fv { color: var(--gold-light); font-weight: 700; }
-.fo { color: var(--text-muted); }
-.fp { color: var(--teal); }
-.fc { color: var(--text-muted); font-size: 0.72rem; opacity: 0.7; }
-
-@media (max-width: 1000px) {
-  .grid { grid-template-columns: 1fr 1fr 1fr; }
-  .slice:nth-child(3) { border-right: none; }
-  .slice:nth-child(4), .slice:nth-child(5) { border-top: 1px solid var(--gold-border); }
-  .mechanics { grid-template-columns: 1fr 1fr; }
+.draftHeader h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 680;
 }
 
-@media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr 1fr; }
-  .slice:nth-child(2n) { border-right: none; }
-  .slice { border-top: 1px solid var(--gold-border); }
-  .mechanics { grid-template-columns: 1fr; }
-  .formula { font-size: 0.72rem; flex-wrap: wrap; }
+.draftHeader span {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  white-space: nowrap;
+}
+
+.bar {
+  display: flex;
+  height: 13px;
+  gap: 2px;
+  overflow: hidden;
+  margin: 1.1rem 0 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.barSegment {
+  min-width: 2px;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.54rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.legendMark {
+  width: 7px;
+  height: 7px;
+  align-self: center;
+  border-radius: 50%;
+}
+
+.legendLabel {
+  color: var(--text-muted);
+}
+
+.legend strong {
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+
+.citation {
+  margin: 1.15rem 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.03em;
+}
+
+.reconcile {
+  margin-top: 0.9rem;
+  border: 1px solid rgba(221, 160, 119, 0.23);
+  border-radius: var(--radius);
+  background: linear-gradient(105deg, rgba(221, 160, 119, 0.075), rgba(255, 255, 255, 0.012)), var(--surface);
+  padding: 1.35rem 1.5rem;
+}
+
+.reconcileIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.reconcileIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(221, 160, 119, 0.33);
+  border-radius: 10px;
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.reconcileIntro h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.reconcileIntro p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.reconcile ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.6rem;
+  margin: 1rem 0 0 2.55rem;
+  padding: 0;
+  list-style: none;
+}
+
+.reconcile li {
+  position: relative;
+  color: var(--text-soft);
+  font-size: 0.73rem;
+  line-height: 1.55;
+  padding-left: 0.85rem;
+}
+
+.reconcile li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--orange);
+  content: "";
+}
+
+.economics {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.8fr);
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.workModel,
+.feeNote {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.45rem;
+}
+
+.workModel {
+  background: linear-gradient(145deg, rgba(100, 214, 194, 0.055), rgba(255, 255, 255, 0.01)), var(--surface);
+}
+
+.modelLabel,
+.feeEyebrow {
+  color: var(--teal);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+}
+
+.formula {
+  margin: 0.9rem 0 0.5rem;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.modelCaveat {
+  max-width: 580px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.factors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+}
+
+.factor {
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+}
+
+.factor dt {
+  color: var(--text-soft);
+  font-size: 0.65rem;
+  font-weight: 650;
+}
+
+.factor dt b {
+  display: inline-grid;
+  width: 19px;
+  height: 19px;
+  margin-right: 0.28rem;
+  border: 1px solid rgba(100, 214, 194, 0.3);
+  border-radius: 6px;
+  color: var(--teal);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  place-items: center;
+}
+
+.factor dd {
+  margin: 0.38rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+
+.feeNote {
+  background: linear-gradient(145deg, rgba(228, 182, 93, 0.065), rgba(255, 255, 255, 0.01)), var(--surface);
+}
+
+.feeEyebrow {
+  color: var(--gold);
+}
+
+.feeNote h3 {
+  margin: 0.8rem 0 0.55rem;
+  font-size: 1.2rem;
+  font-weight: 670;
+  line-height: 1.2;
+}
+
+.feeNote p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.68;
+}
+
+.feeNote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: var(--gold-light);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facts .fact:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .economics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .facts,
+  .drafts {
+    grid-template-columns: 1fr;
+  }
+
+  .facts .fact:last-child {
+    grid-column: auto;
+  }
+
+  .fact {
+    min-height: 120px;
+  }
+
+  .allocationHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .reconcile ul {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+  }
+
+  .factors {
+    grid-template-columns: 1fr 1fr;
+  }
 }

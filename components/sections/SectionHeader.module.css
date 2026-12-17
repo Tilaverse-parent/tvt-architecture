@@ -1,11 +1,19 @@
-.wrap { margin-bottom: 3.5rem; }
-.centered { text-align: center; }
-.centered .section-label { justify-content: center; }
-.centered .section-desc { margin: 0 auto; }
-.titleIcon {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 0.55rem;
-  margin-bottom: 3px;
-  filter: drop-shadow(0 2px 6px rgba(212,168,67,0.4));
+.wrap {
+  max-width: 880px;
+  margin-bottom: clamp(2.3rem, 4.5vw, 3.7rem);
+}
+
+.centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.centered :global(.section-label) {
+  justify-content: center;
+}
+
+.centered :global(.section-title),
+.centered :global(.section-desc) {
+  margin-right: auto;
+  margin-left: auto;
 }

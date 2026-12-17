@@ -1,56 +1,49 @@
-import TVTSymbol from './ui/TVTSymbol'
+import TVTLogo from './ui/TVTLogo'
+import { REVIEWED_ON } from '@/lib/data'
 import styles from './Footer.module.css'
 
 const FOOTER_LINKS = [
   { label: 'Thesis', href: '#thesis' },
   { label: 'Architecture', href: '#architecture' },
-  { label: 'AI Engines', href: '#ai-engines' },
-  { label: 'Flywheel', href: '#flywheel' },
-  { label: 'Tokenomics', href: '#tokenomics' },
-  { label: 'Revenue', href: '#revenue' },
+  { label: 'Trust model', href: '#validation' },
+  { label: 'Token design', href: '#tokenomics' },
+  { label: 'Economics', href: '#revenue' },
   { label: 'Roadmap', href: '#roadmap' },
-  { label: 'Compliance', href: '#compliance' },
+  { label: 'Trust & compliance', href: '#trust' },
+  { label: 'Sources', href: '#sources' },
 ]
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <div className={styles.brand}>
-          <TVTSymbol size={64} variant="footer" className={styles.symbol} />
-          <div className={styles.brandName}>TimeVault Token</div>
-          <div className={styles.brandTagline}>The Human Capital Protocol</div>
-          <div className={styles.brandSub}>Architecture Blueprint v1.0</div>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.top}>
+          <a className={styles.brand} href="#top" aria-label="TimeVault Token, back to top">
+            <TVTLogo size={52} />
+            <span>
+              <strong>TimeVault Token</strong>
+              <small>PORTABLE PROOF · TRUST · EXCHANGE</small>
+            </span>
+          </a>
+          <a className={styles.whitepaper} href="/resources/tvt-whitepaper-v2.pdf" target="_blank" rel="noreferrer">
+            Open the whitepaper <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
-        <nav className={styles.links}>
-          {FOOTER_LINKS.map(l => (
-            <a key={l.href} href={l.href} className={styles.link}>{l.label}</a>
+        <nav className={styles.links} aria-label="Footer navigation">
+          {FOOTER_LINKS.map(link => (
+            <a href={link.href} key={link.href}>{link.label}</a>
           ))}
         </nav>
 
-        <div className={styles.stats}>
-          {[
-            ['$10B+', 'Target Valuation'],
-            ['7', 'AI Engines'],
-            ['5', 'Arch Layers'],
-            ['3.4B', 'Workforce TAM'],
-          ].map(([v, l]) => (
-            <div key={l} className={styles.stat}>
-              <span className={styles.statV}>{v}</span>
-              <span className={styles.statL}>{l}</span>
-            </div>
-          ))}
+        <div className={styles.bottom}>
+          <span>© 2026 Tilaverse Inc. · TVT Architecture Note</span>
+          <span>Source pack reviewed {REVIEWED_ON}</span>
         </div>
 
-        <div className={styles.bottom}>
-          <span className={styles.copyright}>
-            © 2025 Tilaverse Inc. · Confidential · Architecture Blueprint v1.0
-          </span>
-          <span className={styles.disclaimer}>
-            Not financial advice. Not an offer of securities. Forward-looking projections subject to market, regulatory, and technical conditions.
-          </span>
-        </div>
+        <p className={styles.disclaimer}>
+          Concept and design material only. Token allocations, rewards, performance targets, roadmap milestones, partnerships and compliance outcomes are proposed or unverified. Nothing here is investment, financial or legal advice, or an offer to buy or sell a token.
+        </p>
       </div>
     </footer>
   )

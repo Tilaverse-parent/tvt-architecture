@@ -1,16 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import TVTSymbol from './ui/TVTSymbol'
+import { useEffect, useState } from 'react'
+import TVTLogo from './ui/TVTLogo'
 import styles from './Nav.module.css'
 
 const NAV_LINKS = [
   { href: '#thesis', label: 'Thesis' },
   { href: '#architecture', label: 'Architecture' },
-  { href: '#ai-engines', label: 'AI Engines' },
-  { href: '#flywheel', label: 'Flywheel' },
-  { href: '#tokenomics', label: 'Tokenomics' },
-  { href: '#revenue', label: 'Revenue' },
+  { href: '#validation', label: 'Trust model' },
+  { href: '#tokenomics', label: 'Token design' },
+  { href: '#revenue', label: 'Economics' },
   { href: '#roadmap', label: 'Roadmap' },
 ]
 
@@ -20,61 +19,92 @@ export default function Nav() {
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id)
+        })
+      },
+      { rootMargin: '-38% 0px -54% 0px' },
+    )
+
+    NAV_LINKS.forEach(({ href }) => {
+      const section = document.getElementById(href.slice(1))
+      if (section) observer.observe(section)
+    })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      observer.disconnect()
+    }
   }, [])
 
   useEffect(() => {
-    const sections = NAV_LINKS.map(l => l.href.slice(1))
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(e => { if (e.isIntersecting) setActiveSection(e.target.id) })
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    )
-    sections.forEach(id => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
-  }, [])
+    if (!menuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
+    <header className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
-        <a href="#" className={styles.brand}>
-          <TVTSymbol size={28} variant="nav" />
-          <span className={styles.brandText}>TVT</span>
-          <span className={styles.brandSub}>Architecture</span>
+        <a href="#top" className={styles.brand} onClick={closeMenu} aria-label="TimeVault Token home">
+          <TVTLogo size={40} />
+          <span className={styles.brandCopy}>
+            <span className={styles.brandName}>TimeVault</span>
+            <span className={styles.brandSub}>TOKEN · TVT</span>
+          </span>
         </a>
 
-        <div className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className={`${styles.links} ${menuOpen ? styles.open : ''}`}
+        >
           {NAV_LINKS.map(link => (
             <a
               key={link.href}
               href={link.href}
               className={`${styles.link} ${activeSection === link.href.slice(1) ? styles.active : ''}`}
-              onClick={() => setMenuOpen(false)}
+              aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
+              onClick={closeMenu}
             >
               {link.label}
             </a>
           ))}
-          <a href="#roadmap" className={styles.cta} onClick={() => setMenuOpen(false)}>
-            View Roadmap
+          <a
+            href="/resources/tvt-whitepaper-v2.pdf"
+            className={styles.cta}
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMenu}
+          >
+            Read whitepaper <span aria-hidden="true">↗</span>
           </a>
-        </div>
+        </nav>
 
         <button
-          className={styles.burger}
-          onClick={() => setMenuOpen(o => !o)}
-          aria-label="Toggle menu"
+          className={`${styles.burger} ${menuOpen ? styles.burgerActive : ''}`}
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen(open => !open)}
         >
-          <span className={menuOpen ? styles.burgerOpen : ''}></span>
-          <span className={menuOpen ? styles.burgerOpen : ''}></span>
-          <span className={menuOpen ? styles.burgerOpen : ''}></span>
+          <span />
+          <span />
+          <span />
         </button>
       </div>
-    </nav>
+    </header>
   )
 }
