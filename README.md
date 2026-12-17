@@ -80,5 +80,5 @@ The separate *Real-Time Alignment of Global Cognition* document in `documents/` 
 
 - Next.js App Router, React, TypeScript and CSS Modules.
 - No external font or UI library dependency; the interface uses system font stacks.
-- The logo supplied in `logo/` is optimized to `public/tvt-logo.webp` and displayed as a circular medallion to preserve its gold-on-ivory treatment on the dark interface.
+- The supplied logo in `logo/` is cut out to remove its ivory backdrop and published as an alpha-transparent WebP at `public/tvt-logo.webp`; `public/apple-touch-icon.png` uses the same transparent mark.
 - Source PDFs under `documents/` are not included in the public website assets.
