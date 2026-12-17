@@ -1,10 +1,5 @@
-import {
-  TOKEN_ALLOCATION_DRAFTS,
-  TOKEN_FACTS,
-  TOKEN_MODEL_NOTES,
-  TOKENOMICS_RECOMMENDATION,
-  WORK_VALUE_MODEL,
-} from '@/lib/data'
+import Link from 'next/link'
+import { TOKEN_ALLOCATION, TOKEN_FACTS, TOKEN_POLICY, WORK_VALUE_MODEL } from '@/lib/data'
 import SectionHeader from './SectionHeader'
 import styles from './SectionTokenomics.module.css'
 
@@ -15,8 +10,8 @@ export default function SectionTokenomics() {
         <SectionHeader
           id="tokenomics"
           label="05 / TOKEN DESIGN"
-          title={<>The token model is <span className="accent">not reconciled yet.</span></>}
-          desc="The source pack contains useful design ideas, but it does not define one consistent, launch-ready supply and allocation schedule. The differences are shown here rather than silently choosing a version."
+          title={<>A capped token for <span className="accent">work, network and growth.</span></>}
+          desc="TVT has one fixed supply schedule, one canonical EVM settlement design and a transparent release policy for community and network rewards."
         />
 
         <div className={styles.facts}>
@@ -31,74 +26,50 @@ export default function SectionTokenomics() {
 
         <div className={styles.allocationHeading}>
           <div>
-            <span className="eyebrow-chip">OPEN DECISION</span>
-            <h3>Two drafts. Different economics.</h3>
+            <span className="eyebrow-chip">FIXED SUPPLY · 100%</span>
+            <h3>One allocation schedule</h3>
           </div>
-          <p>Both schedules total 100%; the ownership groups and percentages are materially different.</p>
+          <p>The entire 1B supply is assigned to five transparent program pools at genesis.</p>
         </div>
 
-        <div className={styles.drafts}>
-          {TOKEN_ALLOCATION_DRAFTS.map(draft => (
-            <article className={styles.draft} key={draft.title}>
-              <header className={styles.draftHeader}>
-                <h4>{draft.title}</h4>
-                <span>100% proposed</span>
-              </header>
-
-              <div
-                className={styles.bar}
-                role="img"
-                aria-label={`${draft.title} proposed allocation: ${draft.allocations.map(item => `${item.label} ${item.pct}%`).join(', ')}`}
-              >
-                {draft.allocations.map(item => (
-                  <span
-                    key={item.label}
-                    className={styles.barSegment}
-                    style={{ flexBasis: `${item.pct}%`, backgroundColor: item.color }}
-                    title={`${item.label}: ${item.pct}%`}
-                  />
-                ))}
+        <div className={styles.allocationList}>
+          {TOKEN_ALLOCATION.map(item => (
+            <article className={styles.allocation} key={item.label}>
+              <div className={styles.allocationMain}>
+                <div className={styles.allocationTitle}>
+                  <span className={styles.legendMark} style={{ backgroundColor: item.color }} aria-hidden="true" />
+                  <div>
+                    <h4>{item.label}</h4>
+                    <p>{item.detail}</p>
+                  </div>
+                </div>
+                <strong className={styles.amount}>{item.amount}</strong>
+                <strong className={styles.percent}>{item.pct}%</strong>
               </div>
-
-              <ul className={styles.legend}>
-                {draft.allocations.map(item => (
-                  <li key={item.label}>
-                    <span className={styles.legendMark} style={{ backgroundColor: item.color }} />
-                    <span className={styles.legendLabel}>{item.label}</span>
-                    <strong>{item.pct}%</strong>
-                  </li>
-                ))}
-              </ul>
-              <p className={styles.citation}>{draft.citation}</p>
+              <div className={styles.bar} aria-hidden="true">
+                <span style={{ width: `${item.pct}%`, backgroundColor: item.color }} />
+              </div>
             </article>
           ))}
         </div>
 
-        <div className={styles.reconcile}>
-          <div className={styles.reconcileIntro}>
-            <span className={styles.reconcileIcon} aria-hidden="true">!</span>
-            <div>
-              <h3>Reconcile before launch</h3>
-              <p>These are source-document gaps, not implementation details to assume away.</p>
-            </div>
-          </div>
-          <ul>
-            {TOKEN_MODEL_NOTES.map(note => <li key={note}>{note}</li>)}
-          </ul>
-        </div>
+        <div className={styles.policyGrid}>
+          <article className={styles.policy}>
+            <span className={styles.policyEyebrow}>TOKEN POLICY</span>
+            <h3>Predictable supply. Useful rewards.</h3>
+            <dl className={styles.policyList}>
+              <div><dt>Settlement</dt><dd>{TOKEN_POLICY.network}</dd></div>
+              <div><dt>Launch circulation</dt><dd>{TOKEN_POLICY.launchCirculation}</dd></div>
+              <div><dt>Issuance</dt><dd>{TOKEN_POLICY.issuance}</dd></div>
+              <div><dt>Fees</dt><dd>{TOKEN_POLICY.feeBurn}</dd></div>
+              <div><dt>Staking</dt><dd>{TOKEN_POLICY.staking}</dd></div>
+              <div><dt>Governance</dt><dd>{TOKEN_POLICY.governance}</dd></div>
+            </dl>
+            <Link href="/tokenomics" className={styles.textLink}>Explore full token design <span aria-hidden="true">→</span></Link>
+          </article>
 
-        <aside className={styles.recommendation}>
-          <div>
-            <span className={styles.recommendationLabel}>WORKING RECOMMENDATION · NOT APPROVED</span>
-            <h3>Use one capped source-of-truth schedule</h3>
-            <p>{TOKENOMICS_RECOMMENDATION}</p>
-          </div>
-          <a href="#decisions">See the full decision register <span aria-hidden="true">→</span></a>
-        </aside>
-
-        <div className={styles.economics}>
           <article className={styles.workModel}>
-            <div className={styles.modelLabel}>WORK VALUATION MODEL · ILLUSTRATIVE</div>
+            <span className={styles.modelLabel}>WORK VALUATION REFERENCE</span>
             <div className={styles.formula}>{WORK_VALUE_MODEL.formula}</div>
             <p className={styles.modelCaveat}>{WORK_VALUE_MODEL.caveat}</p>
             <dl className={styles.factors}>
@@ -109,16 +80,17 @@ export default function SectionTokenomics() {
                 </div>
               ))}
             </dl>
+            <div className={styles.examples}>
+              <h4>Illustrative examples</h4>
+              {WORK_VALUE_MODEL.examples.map(example => (
+                <div className={styles.example} key={example.role}>
+                  <span>{example.role}</span>
+                  <code>{example.calculation}</code>
+                  <strong>{example.result}</strong>
+                </div>
+              ))}
+            </div>
           </article>
-
-          <aside className={styles.feeNote}>
-            <span className={styles.feeEyebrow}>SUPPLY & INCENTIVES</span>
-            <h3>Utility first. Scarcity claims later.</h3>
-            <p>
-              The whitepaper proposes activity-linked rewards, staking and partial fee burns. A cap alone does not establish value: issuance rules, unlocks, fee destinations and token demand must be specified and tested together.
-            </p>
-            <a href="#sources">Review the source notes <span aria-hidden="true">↗</span></a>
-          </aside>
         </div>
       </div>
     </section>
