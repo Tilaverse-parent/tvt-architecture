@@ -10,8 +10,8 @@ export default function SectionRoadmap() {
           <SectionHeader
             id="roadmap"
             label="07 / EXECUTION PATH"
-            title={<>Stage ambition into <span className="accent">evidence.</span></>}
-            desc="These dates reproduce Whitepaper V2’s proposed roadmap. As of 17 December 2026, the supplied source pack contains no delivery update; no phase is labelled live or complete."
+            title={<>Build from first pilot to <span className="accent">durable network.</span></>}
+            desc="A four-stage planning horizon moves from a focused service workflow to integrations, evidence-led expansion and long-term ecosystem infrastructure."
           />
 
           <div className={styles.timeline}>
@@ -31,7 +31,7 @@ export default function SectionRoadmap() {
           </div>
 
           <p className={styles.roadmapNote}>
-            Status gate: the 2025 MVP milestone is historical, but the supplied documents do not say whether it shipped. Verify each phase with dated artifacts; absent evidence, report status as unknown rather than complete or in progress.
+            Planning only: dates and status labels describe proposed horizons, not completed work or delivery commitments. Expand only after the previous stage demonstrates participant value, reliable operations and sustainable unit economics.
           </p>
         </div>
       </section>
@@ -41,8 +41,8 @@ export default function SectionRoadmap() {
           <SectionHeader
             id="trust"
             label="08 / TRUST, SAFETY & COMPLIANCE"
-            title={<>Compliance is a <span className="accent">workstream—not a badge.</span></>}
-            desc="The documents reference multiple regulatory frameworks and security controls. Those are design goals, not proof of compliance, certification, audit or approval."
+            title={<>Trust is built into <span className="accent">every layer.</span></>}
+            desc="Privacy, legal scope, sector safeguards and security controls shape the TVT product from task creation through settlement and credential sharing."
           />
 
           <div className={styles.trustGrid}>
@@ -60,7 +60,7 @@ export default function SectionRoadmap() {
           <aside className={styles.trustNotice}>
             <span className={styles.noticeMark} aria-hidden="true">i</span>
             <p>
-              <strong>Launch gate:</strong> choose intended jurisdictions, obtain written legal review, complete independent security and privacy reviews, and define data-controller responsibilities and user protections. The supplied documents include no legal opinion, regulator approval or audit report; do not claim compliance until evidence exists.
+              <strong>Operating standard:</strong> apply jurisdiction-specific legal review, independent security testing, privacy-by-design, clear data-controller responsibilities and accessible user protections before any live deployment.
             </p>
           </aside>
         </div>

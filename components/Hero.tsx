@@ -1,5 +1,6 @@
+import Link from 'next/link'
 import TVTLogo from './ui/TVTLogo'
-import { HERO, REVIEWED_ON } from '@/lib/data'
+import { HERO } from '@/lib/data'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -26,17 +27,12 @@ export default function Hero() {
             <a href="#architecture" className={styles.primaryAction}>
               Explore the architecture <span aria-hidden="true">↓</span>
             </a>
-            <a
-              href="/resources/tvt-whitepaper-v2.pdf"
-              className={styles.secondaryAction}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <Link href="/whitepaper" className={styles.secondaryAction}>
               Read the whitepaper <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
 
-          <div className={styles.statGrid} role="group" aria-label="Draft design parameters">
+          <div className={styles.statGrid} role="group" aria-label="TVT reference design parameters">
             {HERO.stats.map(stat => (
               <div className={styles.stat} key={stat.label}>
                 <span className={styles.statValue}>{stat.value}</span>
@@ -47,7 +43,7 @@ export default function Hero() {
           </div>
 
           <p className={styles.reviewNote}>
-            Source documents reviewed {REVIEWED_ON}. Figures are proposed design parameters—not live network metrics.
+            These figures describe the TVT reference design. They are not live network or market metrics.
           </p>
         </div>
 

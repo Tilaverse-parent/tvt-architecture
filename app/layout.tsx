@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'TimeVault Token (TVT) — Architecture Note',
+  title: 'TimeVault Token (TVT) — Project Blueprint',
   description:
-    'A design-stage architecture for portable proof of skill, work validation and service settlement—grounded in the TVT whitepaper and token design documents.',
+    'Explore the TVT reference design for portable proof of skill, work validation, token economics and service settlement.',
   applicationName: 'TimeVault Token Architecture',
   authors: [{ name: 'Tilaverse Inc.' }],
   keywords: ['TimeVault Token', 'TVT', 'Skills Passport', 'Work Validation', 'Token Architecture'],
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'TimeVault Token (TVT) — Architecture Note',
     description:
-      'Portable proof, work validation and settlement: a design-stage system proposal for the global skills economy.',
+      'A web-based exploration of TVT product architecture, token design, work validation and mathematical scenarios.',
     type: 'website',
     siteName: 'TimeVault Token',
   },
