@@ -11,7 +11,7 @@ export default function SectionRoadmap() {
             id="roadmap"
             label="07 / EXECUTION PATH"
             title={<>Stage ambition into <span className="accent">evidence.</span></>}
-            desc="The dates below follow the Whitepaper V2 roadmap. The source pack contains no delivery updates, so no phase is labelled live or complete."
+            desc="These dates reproduce Whitepaper V2’s proposed roadmap. As of 17 December 2026, the supplied source pack contains no delivery update; no phase is labelled live or complete."
           />
 
           <div className={styles.timeline}>
@@ -31,7 +31,7 @@ export default function SectionRoadmap() {
           </div>
 
           <p className={styles.roadmapNote}>
-            Status caveat: the 2025 MVP milestone is historical; the documents do not say whether it shipped. Confirm current delivery status before presenting these as commitments.
+            Status gate: the 2025 MVP milestone is historical, but the supplied documents do not say whether it shipped. Verify each phase with dated artifacts; absent evidence, report status as unknown rather than complete or in progress.
           </p>
         </div>
       </section>
@@ -60,7 +60,7 @@ export default function SectionRoadmap() {
           <aside className={styles.trustNotice}>
             <span className={styles.noticeMark} aria-hidden="true">i</span>
             <p>
-              <strong>Before launch:</strong> obtain jurisdiction-specific legal advice, complete independent security review, define data-controller responsibilities and publish clear user protections. No legal opinion, regulator approval or audit report was included in the supplied documents.
+              <strong>Launch gate:</strong> choose intended jurisdictions, obtain written legal review, complete independent security and privacy reviews, and define data-controller responsibilities and user protections. The supplied documents include no legal opinion, regulator approval or audit report; do not claim compliance until evidence exists.
             </p>
           </aside>
         </div>

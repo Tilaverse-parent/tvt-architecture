@@ -7,6 +7,7 @@ import SectionFlywheel from '@/components/sections/SectionFlywheel'
 import SectionTokenomics from '@/components/sections/SectionTokenomics'
 import SectionRevenue from '@/components/sections/SectionRevenue'
 import SectionRoadmap from '@/components/sections/SectionRoadmap'
+import SectionDecisions from '@/components/sections/SectionDecisions'
 import SectionSources from '@/components/sections/SectionSources'
 import Footer from '@/components/Footer'
 
@@ -24,6 +25,7 @@ export default function Home() {
         <SectionTokenomics />
         <SectionRevenue />
         <SectionRoadmap />
+        <SectionDecisions />
         <SectionSources />
       </main>
       <Footer />

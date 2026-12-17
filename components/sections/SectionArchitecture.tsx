@@ -15,7 +15,7 @@ export default function SectionArchitecture() {
           id="architecture"
           label="02 / SYSTEM ARCHITECTURE"
           title={<>Five layers. <span className="accent">One trust path.</span></>}
-          desc="A practical map from settlement infrastructure to user-facing services. This view separates identity and validation for clarity; Whitepaper V2 groups the system into four broader layers. Every item remains a proposal until its specification, implementation and operating status are verified."
+          desc="A practical map from settlement infrastructure to user-facing services. This five-part presentation separates identity and validation; Whitepaper V2 groups the system into four broader layers. The recommended MVP direction is one established EVM Layer 2, but this is not approved architecture; every target still needs a specification and evidence."
         />
 
         <div className={styles.stack}>

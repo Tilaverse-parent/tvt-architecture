@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { label: 'Token design', href: '#tokenomics' },
   { label: 'Economics', href: '#revenue' },
   { label: 'Roadmap', href: '#roadmap' },
+  { label: 'Decision register', href: '#decisions' },
   { label: 'Trust & compliance', href: '#trust' },
   { label: 'Sources', href: '#sources' },
 ]
@@ -42,7 +43,7 @@ export default function Footer() {
         </div>
 
         <p className={styles.disclaimer}>
-          Concept and design material only. Token allocations, rewards, performance targets, roadmap milestones, partnerships and compliance outcomes are proposed or unverified. Nothing here is investment, financial or legal advice, or an offer to buy or sell a token.
+          Concept and design material only. Token allocations, rewards and yield estimates, performance targets, roadmap milestones, partnerships, audits and compliance outcomes are proposed or unverified. Nothing here is investment, financial or legal advice, or an offer to buy or sell a token.
         </p>
       </div>
     </footer>

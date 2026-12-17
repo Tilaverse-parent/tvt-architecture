@@ -2,6 +2,7 @@ import {
   TOKEN_ALLOCATION_DRAFTS,
   TOKEN_FACTS,
   TOKEN_MODEL_NOTES,
+  TOKENOMICS_RECOMMENDATION,
   WORK_VALUE_MODEL,
 } from '@/lib/data'
 import SectionHeader from './SectionHeader'
@@ -85,6 +86,15 @@ export default function SectionTokenomics() {
             {TOKEN_MODEL_NOTES.map(note => <li key={note}>{note}</li>)}
           </ul>
         </div>
+
+        <aside className={styles.recommendation}>
+          <div>
+            <span className={styles.recommendationLabel}>WORKING RECOMMENDATION · NOT APPROVED</span>
+            <h3>Use one capped source-of-truth schedule</h3>
+            <p>{TOKENOMICS_RECOMMENDATION}</p>
+          </div>
+          <a href="#decisions">See the full decision register <span aria-hidden="true">→</span></a>
+        </aside>
 
         <div className={styles.economics}>
           <article className={styles.workModel}>

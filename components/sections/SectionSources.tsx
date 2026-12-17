@@ -4,16 +4,16 @@ import styles from './SectionSources.module.css'
 
 const SOURCE_NOTES = [
   {
-    title: 'Drafts do not agree',
-    text: 'The Whitepaper V2 and Tokenomic Overview set different allocation schedules. The Mathematical Appendix also starts from 100M TVT while its end-supply table is near 1B. Both conflicts are surfaced in the token design section.',
+    title: 'The supply summary is corrected',
+    text: 'The appendix starts at 100M and its 10-year scenarios end near 100.19M–101.75M TVT—not near 1B. The 1B cap and 15% initial circulation come from Whitepaper V2 and still need reconciliation with that model.',
   },
   {
-    title: 'Forecasts are not investment evidence',
+    title: 'Forecasts need evidence',
     text: 'The supplied material does not include independently sourced market sizing, customer or partner evidence, operating costs, a revenue build, or valuation assumptions sufficient for a credible forecast.',
   },
   {
     title: 'Targets are not delivery claims',
-    text: 'The TPS figure, roadmap milestones, compliance frameworks, audits and integrations are presented in the PDFs as targets or design intentions. No implementation, audit or approval evidence was supplied.',
+    text: 'The TPS figure, roadmap milestones, compliance frameworks, audits, yields and integrations are source-document proposals or targets. No implementation evidence, audit report, regulatory approval or validated yield model was supplied.',
   },
 ]
 
@@ -23,9 +23,9 @@ export default function SectionSources() {
       <div className="container">
         <SectionHeader
           id="sources"
-          label="09 / SOURCE LIBRARY"
+          label="10 / SOURCE LIBRARY"
           title={<>Grounded in the documents. <span className="accent">Clear about the gaps.</span></>}
-          desc={`The TVT materials below were reviewed on ${REVIEWED_ON}. Download the source PDFs or use the notes to trace the decisions still to be made.`}
+          desc={`The TVT materials below were reviewed on ${REVIEWED_ON}. Download the source PDFs and use the decision register to see the recommendations and evidence needed to close open items.`}
         />
 
         <div className={styles.documents}>

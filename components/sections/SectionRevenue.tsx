@@ -33,9 +33,9 @@ export default function SectionRevenue() {
         <div className={styles.modelCheck}>
           <div className={styles.modelCheckIcon} aria-hidden="true">↗</div>
           <div>
-            <p className={styles.modelCheckTitle}>What a credible model still needs</p>
+            <p className={styles.modelCheckTitle}>Recommended next proof point: one paid pilot</p>
             <p className={styles.modelCheckText}>
-              Pilot volume · fee and burn split · customer acquisition cost · validation cost · reward budget · partner conversion · jurisdictional costs.
+              Name the payer and use case; measure willingness to pay, repeat use, verification time, disputes, acquisition cost, validation cost and jurisdictional costs before forecasting revenue.
             </p>
           </div>
           <a href="#sources">See source limitations <span aria-hidden="true">→</span></a>

@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '#tokenomics', label: 'Token design' },
   { href: '#revenue', label: 'Economics' },
   { href: '#roadmap', label: 'Roadmap' },
+  { href: '#decisions', label: 'Decisions' },
 ]
 
 export default function Nav() {

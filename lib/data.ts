@@ -42,11 +42,11 @@ export const ARCH_LAYERS = [
     name: 'Settlement foundation',
     color: '#e4b65d',
     badge: 'OPEN DESIGN DECISION',
-    desc: 'The documents describe two possible foundations: a purpose-built DPoS/BFT chain in Whitepaper V2, and an ERC-20 token with Layer-2 and cross-chain integrations in the Tokenomic Overview. The canonical network choice is unresolved.',
+    desc: 'The sources conflict: Whitepaper V2 proposes a dedicated DPoS/BFT Layer 1, while the Tokenomic Overview specifies ERC-20 with Layer-2 and cross-chain integrations. Recommended MVP direction—not an approved decision: one established EVM Layer 2, with no custom chain or bridges until demand and security evidence justify them.',
     components: [
-      { name: 'Token standard', desc: 'ERC-20 is named in the Tokenomic Overview; the whitepaper instead describes a dedicated Layer-1.' },
-      { name: 'Scaling path', desc: 'Rollups and sidechains are proposed. The 20,000+ TPS figure is a design target, not a measured result.' },
-      { name: 'Interoperability', desc: 'Ethereum, BNB Chain and Solana are discussed as potential integrations; no deployed bridge evidence was supplied.' },
+      { name: 'Token standard', desc: 'Recommended MVP default: ERC-20 on one established EVM Layer 2. This remains subject to engineering and owner sign-off.' },
+      { name: 'Scaling path', desc: 'Set a workload-based benchmark for cost, latency, finality and sustained throughput. The 20,000+ TPS figure is an unmeasured source target.' },
+      { name: 'Interoperability', desc: 'Defer cross-chain bridges until a real use case, threat model and independent review exist. No deployed bridge evidence was supplied.' },
     ],
   },
   {
@@ -106,26 +106,26 @@ export const ARCH_LAYERS = [
 export const VALIDATION_STEPS = [
   {
     num: '01',
-    title: 'Agree what counts as evidence',
-    desc: 'A worker and client define scope, completion criteria and the evidence needed before work starts.',
+    title: 'Agree scope, price and evidence',
+    desc: 'Worker and client define the task, acceptance criteria, evidence and settlement unit before work begins. Do not derive pay from an uncalibrated score.',
     tag: 'Clear expectations',
   },
   {
     num: '02',
-    title: 'Review the contribution',
-    desc: 'Peer, institutional or AI-assisted checks can support review. A meaningful human appeal path remains essential.',
-    tag: 'Human-centred review',
+    title: 'Review against published criteria',
+    desc: 'Use qualified human review for consequential decisions. AI may assist, but criteria, conflicts, correction and an appeal path must be visible.',
+    tag: 'Human recourse',
   },
   {
     num: '03',
-    title: 'Issue a portable proof',
-    desc: 'Record the minimum useful attestation. Keep personal details and confidential work off public ledgers by design.',
-    tag: 'Selective disclosure',
+    title: 'Issue the minimum useful proof',
+    desc: 'Keep raw identity and work evidence off-chain by default. Define issuer trust, consent, expiry, revocation and key recovery before credentials travel.',
+    tag: 'Privacy & portability',
   },
   {
     num: '04',
-    title: 'Settle and update reputation',
-    desc: 'If agreed conditions are met, release payment and let the contributor choose how the verified outcome is shared.',
+    title: 'Settle and update by consent',
+    desc: 'Release payment against the agreed terms. Keep token settlement optional in an early pilot until volatility, cash-out and legal implications are reviewed.',
     tag: 'Consent & recourse',
   },
 ]
@@ -162,7 +162,7 @@ export const TOKEN_FACTS = [
   {
     value: '15%',
     unit: 'proposed initial circulation',
-    source: 'Whitepaper V2 · release plan',
+    source: 'Whitepaper V2 · 150M if applied to the 1B cap; not matched to appendix S0',
   },
   {
     value: '0.00000001',
@@ -197,11 +197,14 @@ export const TOKEN_ALLOCATION_DRAFTS = [
 ]
 
 export const TOKEN_MODEL_NOTES = [
-  'The two published allocation schedules differ. Neither is presented here as final.',
-  'A fixed 1B cap and activity-linked issuance need a precise minting, reserve and vesting model.',
-  'The mathematical appendix starts at 100M TVT, while its end-supply table is near 1B and its price proxy is not a market-price forecast.',
-  'Staking APY ranges appear only in the Tokenomic Overview and have no supporting risk, reserve or reward-pool model in the source pack.',
+  'The two published allocation schedules differ. Neither is presented here as final; publish one owner-approved schedule with token amounts, vesting, unlocks and controlled wallets.',
+  'Whitepaper V2 proposes a 1B cap and 15% initial circulation (150M if both percentages refer to the same supply). The appendix instead starts at S0 = 100M; clarify whether this is a different circulating-supply example.',
+  'The appendix 10-year end-supply outputs are approximately 100.19M, 100.53M and 101.75M TVT—not near 1B. Re-run the scenarios from the approved launch baseline or explain the model boundary.',
+  'The appendix examples use 0.0005 TVT issuance per active user/month, a 0.02 fee-burn rate and a 0.3 staking fraction. Align these with one capped emission and fee policy; the recommended default is rewards from pre-minted pools, not minting above a fixed cap.',
+  'The appendix price proxy is not a market-price forecast. The Tokenomic Overview APY ranges (4–7% and 10–15%) have no supporting risk, reserve or reward-pool model; do not promise price or yield.',
 ]
+
+export const TOKENOMICS_RECOMMENDATION = 'Working baseline for owner review—not an approved token design: use Whitepaper V2’s 1B cap and 15% initial-circulation figures for planning, distribute rewards from pre-minted allocations, and do not mint above the cap. Rebuild the appendix from the agreed launch supply; keep both allocation drafts visibly provisional until one is approved.'
 
 export const WORK_VALUE_MODEL = {
   formula: 'TVT per hour = B × S × R × D',
@@ -211,7 +214,7 @@ export const WORK_VALUE_MODEL = {
     { key: 'R', label: 'Reputation factor', detail: 'Proposed quality and reliability modifier' },
     { key: 'D', label: 'Demand factor', detail: 'Proposed market-demand adjustment' },
   ],
-  caveat: 'Illustrative formula from the Tokenomic Overview. Rates, evidence standards, price conversion and safeguards remain undefined.',
+  caveat: 'Illustrative only: B, S, R and D have no calibrated values or safeguards. Do not use this formula to set pay, reputation or token emissions. For an MVP, agree task scope, acceptance criteria and a stable unit of account before work; test any scoring model offline for bias and appeal outcomes.'
 }
 
 export const REVENUE_STREAMS = [
@@ -240,7 +243,7 @@ export const ROADMAP_PHASES = [
     phase: '01',
     year: '2025',
     title: 'Concept & MVP',
-    status: 'Whitepaper target · completion not evidenced',
+    status: 'Historical whitepaper target · verify completion',
     items: [
       'Prove the Skill-to-Earn model with a focused pilot',
       'Define the Work Validation System and Skills Passport',
@@ -252,7 +255,7 @@ export const ROADMAP_PHASES = [
     phase: '02',
     year: '2026–2027',
     title: 'Partner pilots & security',
-    status: 'Whitepaper target · current status not supplied',
+    status: 'Whitepaper target · no current status evidence supplied as of 17 Dec 2026',
     items: [
       'Validate demand with named, consent-based pilot partners',
       'Choose the token standard and settlement architecture',
@@ -289,23 +292,106 @@ export const ROADMAP_PHASES = [
 export const TRUST_PILLARS = [
   {
     num: '01',
-    title: 'Privacy & data minimization',
-    desc: 'DID and zero-knowledge techniques are proposed. Personal, medical and confidential work data should stay off public ledgers; retention, consent and revocation rules need implementation detail.',
+    title: 'Privacy, consent & recourse',
+    desc: 'Keep raw identity, medical and confidential work evidence off public ledgers by default. Define purpose, retention, consent, revocation, key recovery, correction and appeal before issuing a credential.',
   },
   {
     num: '02',
-    title: 'Legal classification & market access',
-    desc: 'Token classification, AML/KYC obligations and money-transmission requirements vary by jurisdiction and activity. The source documents are not a legal opinion or regulatory approval.',
+    title: 'Jurisdiction-specific legal review',
+    desc: 'Choose intended launch markets and obtain written advice on token classification, payments, AML/KYC, custody, tax, privacy and worker protections. Framework references in the PDFs are not approvals or legal advice.',
   },
   {
     num: '03',
-    title: 'Sector-specific use cases',
-    desc: 'Healthcare and education integrations require qualified partners and separate privacy, safety and regulatory reviews. No HIPAA, FERPA or other certification evidence was supplied.',
+    title: 'Scope high-scrutiny sectors carefully',
+    desc: 'Defer healthcare and regulated education workflows until qualified partners and sector-specific privacy, safety and legal reviews are in place. No certification evidence was supplied.',
   },
   {
     num: '04',
-    title: 'Security & governance',
-    desc: 'Audits, formal verification, bug bounties, treasury controls and emergency procedures are described as goals. No audit reports, deployed contracts or operating controls were included.',
+    title: 'Security evidence before deployment',
+    desc: 'Require a threat model, tested key controls, independent contract review, incident procedures and a public audit record before launch. The source pack contains no audit reports or deployed-contract evidence.',
+  },
+]
+
+export const DECISION_REGISTER = [
+  {
+    num: '01',
+    area: 'SUPPLY POLICY',
+    title: 'Reconcile the supply baseline',
+    evidence: 'Whitepaper V2 proposes a 1B cap and 15% initial circulation. The appendix starts at 100M and ends near 100.19M–101.75M in its 10-year scenarios.',
+    recommendation: 'Use 1B / 15% only as a planning baseline. Treat rewards as releases from pre-minted pools, not minting above a hard cap. Rebuild the appendix from the approved launch supply or explain why its 100M base is a separate example.',
+    closeWhen: 'Owner-approved token specification and reproducible model.',
+  },
+  {
+    num: '02',
+    area: 'ALLOCATION',
+    title: 'Approve one distribution schedule',
+    evidence: 'Whitepaper V2 uses 40/20/15/15/10; Tokenomic Overview uses 40/20/20/15/5 and separates investors and advisors differently.',
+    recommendation: 'Do not blend the tables. Use the Whitepaper V2 schedule only as a working reference pending owner sign-off; explicitly reconcile investor, advisor, treasury and team buckets, vesting, unlocks and wallet controls.',
+    closeWhen: 'Signed schedule with token amounts, vesting and controlled wallets.',
+  },
+  {
+    num: '03',
+    area: 'NETWORK',
+    title: 'Choose one MVP settlement network',
+    evidence: 'Whitepaper V2 proposes a dedicated DPoS/BFT Layer 1; Tokenomic Overview proposes ERC-20 with Layer-2 and cross-chain support. The 20,000+ TPS figure is not benchmarked.',
+    recommendation: 'Recommended default—not adopted: one established EVM Layer 2 with ERC-20. Defer a custom chain and bridges; benchmark the actual workload for cost, latency, finality and sustained throughput.',
+    closeWhen: 'Approved architecture decision and reproducible test results.',
+  },
+  {
+    num: '04',
+    area: 'MONETARY POLICY',
+    title: 'Define emissions, fees and returns',
+    evidence: 'The fixed cap, activity-linked issuance, burns, staking APYs and appendix price proxy are not supported by one consistent model.',
+    recommendation: 'Keep APY and price forecasts out of public claims. Define fee destinations, emission limits, burn rules and staking risks; prefer rewards from capped pre-minted pools and publish sensitivity-tested assumptions.',
+    closeWhen: 'Reproducible, stress-tested token model with independent review.',
+  },
+  {
+    num: '05',
+    area: 'WORK TRUST',
+    title: 'Start with a private, contestable pilot',
+    evidence: 'The B × S × R × D valuation factors are undefined; identity, credential, AI-review, revocation and appeal rules are not implementation-ready.',
+    recommendation: 'Pilot one low-regulatory use case, such as freelance services. Agree scope, acceptance criteria and a stable unit of account before work; keep raw evidence off-chain, require human recourse, and test scoring for bias before using it for pay or reputation.',
+    closeWhen: 'Credential, privacy and appeals specification plus measured pilot results.',
+  },
+  {
+    num: '06',
+    area: 'COMMERCIAL PROOF',
+    title: 'Prove a customer, payer and use case',
+    evidence: 'The supplied pack contains no verifiable market sizing, signed partner evidence, customer metrics, operating revenue or cost model.',
+    recommendation: 'Run a paid pilot and measure willingness to pay, repeat use, verification time, disputes, validation cost and acquisition cost. Cite market claims or remove them; avoid ARR/valuation forecasts and keep token use optional until its necessity is proven.',
+    closeWhen: 'Dated, permissioned pilot evidence and transparent unit economics.',
+  },
+  {
+    num: '07',
+    area: 'GOVERNANCE',
+    title: 'Constrain authority before decentralizing',
+    evidence: 'DAO rights, quorums, treasury authority, upgrades, emergency powers and monetary parameter controls are not specified consistently.',
+    recommendation: 'Publish a control map and governance charter. If a launch requires admin control, limit it with disclosed multisig and timelocks; stage decentralization and make a hard supply cap non-bypassable.',
+    closeWhen: 'Approved charter, authority map and tested emergency process.',
+  },
+  {
+    num: '08',
+    area: 'LEGAL & SCOPE',
+    title: 'Choose launch jurisdictions and defer high-risk sectors',
+    evidence: 'The PDFs reference regulatory frameworks but provide no legal opinion, approval or certification evidence.',
+    recommendation: 'Select intended launch markets and obtain qualified local advice on token classification, payments, AML/KYC, custody, tax, privacy and worker protections. Defer healthcare and regulated education workflows until their specific reviews are complete.',
+    closeWhen: 'Written legal review and approved market/product scope.',
+  },
+  {
+    num: '09',
+    area: 'SECURITY',
+    title: 'Gate deployment on security evidence',
+    evidence: 'No deployed-contract evidence, audit reports or operating-control evidence was included in the source pack.',
+    recommendation: 'Complete a threat model, tests, independent contract reviews, key-management and incident procedures, and a vulnerability-disclosure plan before launch. Keep staking and bridges out of scope until their risks are reviewed.',
+    closeWhen: 'Published review evidence and deployment-readiness sign-off.',
+  },
+  {
+    num: '10',
+    area: 'ROADMAP & DOCUMENT CONTROL',
+    title: 'Refresh status and publish one source of truth',
+    evidence: 'The PDFs are dated September 2025; the 2025 MVP milestone is historical and no later delivery status was supplied.',
+    recommendation: 'Verify milestones with dated artifacts; mark unsupported status unknown. Publish an owner-approved, versioned TVT specification and decision log, and mark superseded drafts clearly.',
+    closeWhen: 'Current evidence and a signed, versioned specification.',
   },
 ]
 
